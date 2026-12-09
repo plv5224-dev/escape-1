@@ -121,7 +121,7 @@
       background: #a77050;
       box-shadow: 0 12px 30px #130a1b77;
     }
-    .scene.is-level-two > :not(.bag-pickup):not(.inventory):not(.level-two-scene):not(.popup) {
+    .scene.is-level-two > :not(.bag-pickup):not(.inventory):not(.level-two-scene):not(.popup):not(.inventory-drag-copy) {
       display: none;
     }
     .level-two-scene {
@@ -187,8 +187,8 @@
       left: 50%;
       bottom: 5%;
       display: grid;
-      width: 38%;
-      height: 28%;
+      width: 72%;
+      height: 42%;
       place-items: center;
       padding: 2px;
       border: none;
@@ -211,7 +211,7 @@
       filter: grayscale(1) drop-shadow(0 3px 3px #28172f66);
     }
     .rocket-cola-slot img {
-      width: 58%;
+      width: 74%;
       height: 98%;
       object-fit: contain;
       pointer-events: none;
@@ -258,6 +258,30 @@
       white-space: nowrap;
       color: white;
       text-shadow: 0 2px 3px #28172f;
+    }
+    .cola-cap {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 30%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff8a80 0%, #c62828 60%, #7f0000 100%);
+      box-shadow: 0 2px 3px #28172f88;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .rocket-cola-slot.is-loaded .cola-cap {
+      opacity: 1;
+    }
+    .rocket-cola-slot.is-popping .cola-cap {
+      animation: cola-cap-pop .6s ease-out forwards;
+    }
+    @keyframes cola-cap-pop {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      40% { transform: translate(-50%, -160%) rotate(200deg); }
+      100% { transform: translate(-150%, -420%) rotate(540deg); opacity: 0; }
     }
     .rocket-cola-slot.is-shaking img { animation: cola-bottle-shake .12s ease-in-out infinite alternate; }
     @keyframes cola-bottle-shake {
@@ -307,17 +331,6 @@
     .cola-shake-meter.is-red-zone .cola-shake-fill {
       background: #f05b48;
     }
-    #colaLaunch {
-      justify-self: start;
-      padding: 8px 14px;
-      border: 0;
-      border-radius: 999px;
-      background: #c62828;
-      color: white;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    #colaLaunch:disabled { opacity: .5; cursor: not-allowed; }
     .scene-photo {
       position: absolute;
       inset: 0;
@@ -845,7 +858,6 @@
       .cola-controls { width: 56%; gap: 5px; padding: 7px; }
       .cola-controls p { font-size: .72rem; }
       .cola-shake-meter { height: 11px; }
-      #colaLaunch { padding: 6px 9px; font-size: .72rem; }
       .cola-controls { top: 4%; right: 2%; bottom: auto; width: 45%; }
       .rocket-rig {
         left: 27%;
@@ -975,6 +987,7 @@
           <img class="level-two-greg" id="levelTwoGreg" src="./happy_greg.png" alt="Greg sitting on top of the rocket">
           <button class="rocket-cola-slot" id="colaBottleDisplay" type="button" aria-label="Drop the cola gummy power-up beneath the rocket">
             <img src="./assets/cola-single.png" alt="">
+            <i class="cola-cap" aria-hidden="true"></i>
             <span>Cola power-up slot</span>
           </button>
         </div>
@@ -987,7 +1000,6 @@
           <div class="cola-shake-meter" id="colaShakeMeter" role="progressbar" aria-label="Cola bottle fizz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="cola-shake-fill" id="colaShakeFill"></div>
           </div>
-          <button id="colaLaunch" type="button" disabled>Load cola to begin</button>
         </div>
       </section>
       <p class="popup" id="popup" aria-hidden="true" hidden></p>
@@ -1090,6 +1102,7 @@
       let rocketVelocityX = 0.22;
       let rocketVelocityY = -0.15;
       let rocketSteering = 0;
+      let rocketPotOrigin = null;
       let previousRocketFrame = null;
       const colaShakeThreshold = 1800;
       const colaLaunchReadyAt = 80;
@@ -1233,12 +1246,13 @@
         $("levelTwoGreg").style.transform = "translate(-50%, -50%)";
         $("levelTwoGreg").hidden = false;
         $("colaShakeInstruction").textContent = "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.";
-        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking");
+        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking", "is-ready", "is-popping");
         $("colaBottleDisplay").querySelector("img").hidden = false;
         $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
+        rocketPotOrigin = null;
         scatterEmptyColaBottles();
         updateColaShakeMeter();
-        $("progress").textContent = "Level 2: load cola beneath the rocket, shake with POT 3 until the meter is red, then launch.";
+        $("progress").textContent = "Level 2: load cola beneath the rocket, shake with POT 3 until the meter is red, then click the cola gummy to pop the cap.";
       }
 
       function updateColaShakeMeter() {
@@ -1246,16 +1260,8 @@
         $("colaShakeFill").style.width = `${percentage}%`;
         $("colaShakeMeter").setAttribute("aria-valuenow", String(percentage));
         $("colaShakeMeter").classList.toggle("is-red-zone", percentage >= colaLaunchReadyAt);
-        $("colaLaunch").disabled = !colaBottleLoaded || percentage < colaLaunchReadyAt || levelTwoLaunched;
-        $("colaLaunch").textContent = levelTwoComplete
-          ? "Rocket launched!"
-          : levelTwoLaunched
-            ? "Launching rocket..."
-            : !colaBottleLoaded
-            ? "Load cola to begin"
-            : percentage >= colaLaunchReadyAt
-              ? "Launch the rocket!"
-              : `Shake with POT 3 (${percentage}%)`;
+        const ready = colaBottleLoaded && percentage >= colaLaunchReadyAt && !levelTwoLaunched;
+        $("colaBottleDisplay").classList.toggle("is-ready", ready);
       }
 
       function applyColaPot(value) {
@@ -1274,10 +1280,12 @@
           colaBottleShakeTimer = null;
           $("colaBottleDisplay").classList.remove("is-shaking");
         }, 220);
+        const wasReady = $("colaBottleDisplay").classList.contains("is-ready");
         updateColaShakeMeter();
-        if (Math.round((colaShakePower / colaShakeThreshold) * 100) >= colaLaunchReadyAt) {
-          $("progress").textContent = "The cola is in the red zone. Launch the rocket!";
-          $("colaShakeInstruction").textContent = "The engine is charged.";
+        if (!wasReady && $("colaBottleDisplay").classList.contains("is-ready")) {
+          $("colaShakeInstruction").textContent = "The engine is charged. Pop the bottle cap to launch the rocket.";
+          $("progress").textContent = "The cola is in the red zone. Click the cola gummy to pop the cap.";
+          say("Pop the bottle cap to launch the rocket!", "popup");
         }
       }
 
@@ -1356,8 +1364,8 @@
           : Math.min((time - previousRocketFrame) / 1000, 0.05);
         previousRocketFrame = time;
         rocketFlightTime += delta;
-        rocketVelocityX = Math.max(-0.55, Math.min(0.55,
-          rocketVelocityX + rocketSteering * 0.7 * delta));
+        const targetVelocityX = rocketSteering * 0.35;
+        rocketVelocityX += (targetVelocityX - rocketVelocityX) * Math.min(1, 3 * delta);
         rocketVelocityY += Math.sin(rocketFlightTime * 2.4) * 0.05 * delta;
         rocketX += rocketVelocityX * delta;
         rocketY += rocketVelocityY * delta;
@@ -1369,13 +1377,11 @@
         const maxY = 1 - minY;
         if (rocketX < minX || rocketX > maxX) {
           rocketX = Math.max(minX, Math.min(maxX, rocketX));
-          rocketVelocityX = -rocketVelocityX * (0.82 + Math.random() * 0.28);
-          rocketVelocityY += (Math.random() - 0.5) * 0.16;
+          rocketVelocityX = -rocketVelocityX * 0.5;
         }
         if (rocketY < minY || rocketY > maxY) {
           rocketY = Math.max(minY, Math.min(maxY, rocketY));
-          rocketVelocityY = -rocketVelocityY * (0.82 + Math.random() * 0.28);
-          rocketVelocityX += (Math.random() - 0.5) * 0.18;
+          rocketVelocityY = -rocketVelocityY * 0.5;
         }
         rocket.style.left = `${rocketX * 100}%`;
         rocket.style.top = `${rocketY * 100}%`;
@@ -1397,13 +1403,29 @@
         rocketFlightFrame = requestAnimationFrame(updateRocketFlight);
       }
 
-      $("colaLaunch").addEventListener("click", launchRocket);
+      $("colaBottleDisplay").addEventListener("click", () => {
+        if (!levelTwoActive || levelTwoLaunched || !colaBottleLoaded) return;
+        const slot = $("colaBottleDisplay");
+        if (slot.classList.contains("is-popping")) return;
+        if (!slot.classList.contains("is-ready")) {
+          say("Shake the cola with POT 3 until the meter is red first.", "popup");
+          return;
+        }
+        slot.classList.add("is-popping");
+        slot.classList.remove("is-ready");
+        window.setTimeout(launchRocket, 600);
+      });
 
       function applyGregPot(value) {
         if (!Number.isFinite(value)) return;
         const normalized = normalizedPot(value);
         if (levelTwoActive && levelTwoLaunched && !levelTwoComplete) {
-          rocketSteering = (normalized - 0.5) * 2;
+          if (rocketPotOrigin === null) rocketPotOrigin = normalized;
+          const offset = normalized - rocketPotOrigin;
+          const deadZone = 0.04;
+          rocketSteering = Math.abs(offset) < deadZone
+            ? 0
+            : Math.max(-1, Math.min(1, (offset - Math.sign(offset) * deadZone) / 0.4));
           return;
         }
         if (!gregIsFree || !missionPrepared || nextLevelReached) return;
@@ -3456,6 +3478,7 @@
         rocketVelocityX = 0.2;
         rocketVelocityY = -0.18;
         rocketSteering = 0;
+        rocketPotOrigin = null;
         previousRocketFrame = null;
         colaBottleLoaded = false;
         colaRequiredNoticeShown = false;
@@ -3471,7 +3494,7 @@
         $("levelTwoGreg").style.transform = "";
         $("rocketRig").style.transform = "translateX(-50%)";
         $("levelTwoScene").classList.remove("is-launching");
-        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking");
+        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking", "is-ready", "is-popping");
         $("colaBottleDisplay").querySelector("img").hidden = false;
         $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
         $("colaShakeInstruction").textContent = "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.";
