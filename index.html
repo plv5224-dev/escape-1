@@ -29,7 +29,7 @@
       top: 0;
       opacity: 0;
       transform: translate(-12%, -12%);
-      font-size: clamp(26px, 3.2vw, 42px);
+      font-size: clamp(22px, 2.6vw, 34px);
       line-height: 1;
       pointer-events: none;
       user-select: none;
@@ -96,7 +96,8 @@
       line-height: 1.35;
       overflow-wrap: anywhere;
     }
-    #restart {
+    #restartLevel,
+    #restartGame {
       border: 0;
       border-radius: 999px;
       padding: 9px 15px;
@@ -121,10 +122,12 @@
       background: #a77050;
       box-shadow: 0 12px 30px #130a1b77;
     }
-    .scene.is-level-two > :not(.bag-pickup):not(.inventory):not(.level-two-scene):not(.popup):not(.inventory-drag-copy) {
+    .scene.is-level-two > :not(.bag-pickup):not(.inventory):not(.level-two-scene):not(.popup):not(.inventory-drag-copy),
+    .scene.is-level-three > :not(.bag-pickup):not(.inventory):not(.level-three-scene):not(.popup):not(.inventory-drag-copy) {
       display: none;
     }
-    .level-two-scene {
+    .level-two-scene,
+    .level-three-scene {
       position: absolute;
       z-index: 5;
       inset: 0;
@@ -132,6 +135,7 @@
       background: #8d5d3b;
       user-select: none;
     }
+    .level-three-background,
     .level-two-background {
       position: absolute;
       inset: 0;
@@ -213,11 +217,11 @@
       position: absolute;
       z-index: 4;
       left: 50%;
-      bottom: -8%;
+      bottom: -14%;
       transform: translateX(-50%);
       display: grid;
-      width: 80%;
-      height: 46%;
+      width: 38%;
+      height: 30%;
       place-items: center;
       padding: 2px;
       border: none;
@@ -232,31 +236,48 @@
       cursor: pointer;
     }
     .rocket-cola-slot.is-loaded {
-      border-style: solid;
-      background: #fff9;
+      border: 0;
+      background: none;
     }
-    .rocket-cola-slot:not(.is-loaded) img {
+    .rocket-cola-slot:not(.is-loaded) .cola-gummy-rig {
       opacity: .72;
       filter: grayscale(1) drop-shadow(0 3px 3px #28172f66);
     }
+    .rocket-cola-slot.is-loaded .cola-gummy-rig {
+      opacity: 1;
+      filter: drop-shadow(0 4px 4px #28172f88);
+      animation: pop-in .28s ease-out both;
+    }
+    .cola-gummy-rig {
+      position: relative;
+      width: 92%;
+      height: 108%;
+      display: grid;
+      place-items: center;
+      transform-origin: center;
+      transition: transform .08s linear;
+    }
     .rocket-cola-slot img {
-      width: 74%;
-      height: 98%;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       pointer-events: none;
-      transform: rotate(180deg);
+      transform: none;
     }
     .rocket-cola-slot.is-loaded img {
       filter: drop-shadow(0 3px 3px #28172f66);
+    }
+    .rocket-cola-slot.is-inverted .cola-gummy-rig {
+      transform: rotate(180deg);
     }
     .rocket-egg-target {
       position: absolute;
       z-index: 2;
       top: 8%;
-      left: 64%;
+      left: 54%;
       display: grid;
-      width: clamp(100px, 16%, 180px);
-      height: clamp(72px, 13%, 130px);
+      width: 26%;
+      height: 17%;
       place-items: center;
       padding: 8px;
       border: 3px dashed #e8faffcc;
@@ -266,13 +287,167 @@
       color: #28172f;
       text-align: center;
       pointer-events: none;
-      transform: translateX(-50%);
+      transform: none;
     }
     .rocket-egg-target span {
       display: none;
     }
     .rocket-egg-target strong {
       display: none;
+    }
+    .level-three-scene {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      overflow: hidden;
+      background: #28172f;
+      user-select: none;
+    }
+    .level-three-background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .jar-lid {
+      position: absolute;
+      z-index: 3;
+      left: 59.5%;
+      top: 6.1%;
+      width: 27%;
+      height: 27%;
+      object-fit: contain;
+      transform-origin: 50% 80%;
+      filter: drop-shadow(0 7px 5px #28172f88);
+      pointer-events: none;
+    }
+    .jar-lid.is-popping {
+      animation: jar-lid-pop 1.15s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+    @keyframes jar-lid-pop {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      35% { transform: translate(-2%, -24%) rotate(-8deg); }
+      100% { transform: translate(-58%, -210%) rotate(-28deg); opacity: .15; }
+    }
+    .spell-ring {
+      position: absolute;
+      z-index: 4;
+      left: 20%;
+      bottom: 11%;
+      display: grid;
+      width: clamp(150px, 28%, 300px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 0;
+      clip-path: polygon(50% 0%, 61% 34%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 34%);
+      background: #fff;
+      box-shadow: 0 0 24px #d6efff;
+      color: #28172f;
+      font-weight: 900;
+      text-align: center;
+      filter: drop-shadow(0 4px 8px #28172f66);
+      cursor: pointer;
+    }
+    .spell-ring::before {
+      position: absolute;
+      inset: 10%;
+      clip-path: inherit;
+      background: #28172f22;
+      content: "";
+    }
+    .spell-ring.is-charging {
+      background: #59aef4;
+      box-shadow: 0 0 38px #76c5ff;
+      animation: star-pulse .45s ease-in-out infinite alternate;
+    }
+    .spell-ring.is-ready {
+      background: #1677c8;
+      box-shadow: 0 0 42px #69c8ff;
+    }
+    @keyframes star-pulse {
+      from { transform: scale(.96) rotate(-2deg); filter: drop-shadow(0 0 12px #76c5ffaa); }
+      to { transform: scale(1.04) rotate(2deg); filter: drop-shadow(0 0 28px #76c5ff); }
+    }
+    .smurf-star-slot {
+      position: absolute;
+      z-index: 3;
+      width: 24%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .smurf-star-slot[data-smurf-slot="0"] { left: 38%; top: 4%; }
+    .smurf-star-slot[data-smurf-slot="1"] { left: 17%; top: 57%; }
+    .smurf-star-slot[data-smurf-slot="2"] { right: 17%; top: 57%; }
+    .smurf-star-slot img {
+      width: 120%;
+      height: 120%;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 4px #28172f88);
+      animation: pop-in .25s ease-out both;
+    }
+    .spell-ring.is-charging {
+      animation: spell-pulse .35s ease-in-out infinite alternate;
+    }
+    @keyframes spell-pulse {
+      from { box-shadow: 0 0 18px #d6efff66, inset 0 0 18px #fff5; transform: scale(.97) rotate(-2deg); }
+      to { box-shadow: 0 0 38px #eaf8ff, inset 0 0 34px #fff; transform: scale(1.03) rotate(2deg); }
+    }
+    .spell-sparkles {
+      position: absolute;
+      z-index: 2;
+      left: 20%;
+      bottom: 11%;
+      width: clamp(150px, 28%, 300px);
+      aspect-ratio: 1;
+      clip-path: polygon(50% 0%, 61% 34%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 34%);
+      pointer-events: none;
+    }
+    .spell-sparkles.is-active::before,
+    .spell-sparkles.is-active::after {
+      position: absolute;
+      inset: -12%;
+      border: 3px dotted #75caff;
+      clip-path: polygon(50% 0%, 61% 34%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 34%);
+      content: "";
+      animation: spell-spin 1.2s linear infinite;
+    }
+    .spell-sparkles.is-active::after { inset: 8%; animation-direction: reverse; }
+    @keyframes spell-spin {
+      to { transform: rotate(360deg); }
+    }
+    .spell-controls {
+      position: absolute;
+      z-index: 5;
+      right: 3%;
+      bottom: 4%;
+      display: grid;
+      width: min(31%, 360px);
+      gap: 7px;
+      padding: 10px;
+      border: 2px solid white;
+      border-radius: 12px;
+      background: #fff6dfee;
+      box-shadow: 0 3px 10px #28172f55;
+      color: #28172f;
+    }
+    .spell-controls p { margin: 0; font-weight: 800; }
+    .spell-meter {
+      height: 16px;
+      overflow: hidden;
+      border: 1px solid #28172f88;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4d9aff, #a66cff, #fff, #f05b48);
+    }
+    .spell-meter-fill {
+      width: 0;
+      height: 100%;
+      background: #fff;
+      box-shadow: 0 0 12px #fff;
+      transition: width .12s linear;
     }
     .rocket-rig.is-flying {
       left: 29%;
@@ -290,10 +465,10 @@
     }
     .cola-cap {
       position: absolute;
-      bottom: 2%;
+      top: 5%;
       left: 50%;
-      width: 22%;
-      height: 9%;
+      width: 18%;
+      height: 7%;
       border-radius: 50%;
       background: radial-gradient(ellipse at 35% 30%, #ff8a80 0%, #c62828 60%, #7f0000 100%);
       box-shadow: 0 2px 3px #28172f88;
@@ -308,13 +483,13 @@
       animation: cola-cap-pop .6s ease-out forwards;
     }
     @keyframes cola-cap-pop {
-      0% { transform: translateX(-50%) rotate(0deg); }
-      100% { transform: translate(-50%, -450%) rotate(540deg); opacity: 0; }
+      0% { transform: translateX(-50%) rotate(180deg); }
+      100% { transform: translate(-50%, -450%) rotate(720deg); opacity: 0; }
     }
     .rocket-cola-slot.is-shaking img { animation: cola-bottle-shake .12s ease-in-out infinite alternate; }
     @keyframes cola-bottle-shake {
-      from { transform: rotate(171deg); }
-      to { transform: rotate(189deg); }
+      from { transform: rotate(-8deg); }
+      to { transform: rotate(8deg); }
     }
     .cola-controls {
       position: absolute;
@@ -561,6 +736,17 @@
     }
     .inventory-entry[data-item] .inventory-slot-placeholder { display: none; }
     .inventory-item-image { filter: drop-shadow(0 0 3px #ffd44f); }
+    .inventory-used-mark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #2f9e44;
+      font-size: clamp(22px, 3vw, 38px);
+      font-weight: 900;
+      text-shadow: 0 1px 0 white, 0 2px 4px #28172f55;
+      pointer-events: none;
+    }
     .inventory-entry:first-child .inventory-slot > .inventory-slot-placeholder {
       transform: translateY(-8%) scale(.65);
     }
@@ -571,7 +757,7 @@
     }
     .inventory-drag-copy {
       position: absolute;
-      z-index: 10;
+      z-index: 10001;
       width: min(6%, 52px);
       aspect-ratio: 1;
       object-fit: contain;
@@ -863,7 +1049,7 @@
       .header-actions { justify-content: flex-start; }
       #arduinoStatus { font-size: .7rem; }
       #potReadings { font-size: .7rem; }
-      #arduinoConnect, #restart { padding: 7px 10px; font-size: .8rem; }
+      #arduinoConnect, #restartLevel, #restartGame { padding: 7px 10px; font-size: .8rem; }
       .popup { top: 2%; width: 76%; font-size: .8rem; }
       .popup-message { padding: 6px 9px; }
       .popup-greg { top: 50px; left: calc(100% + 4px); width: 52px; height: 56px; }
@@ -903,15 +1089,16 @@
 <body>
   <main>
     <header>
-      <h1 id="gameTitle">Tutorial 🍬</h1>
+      <h1 id="gameTitle">Level 1</h1>
       <div class="header-controls">
         <div class="arduino-readout">
-          <span id="arduinoStatus" role="status" aria-live="polite">Arduino disconnected; close Serial Monitor first.</span>
+          <span id="arduinoStatus" role="status" aria-live="polite">Controller disconnected; close Serial Monitor first.</span>
           <span id="potReadings" aria-label="Potentiometer readings"></span>
         </div>
         <div class="header-actions">
-          <button id="arduinoConnect" type="button">Connect Arduino</button>
-          <button id="restart" type="button">↻ Restart</button>
+          <button id="arduinoConnect" type="button">Connect Controller</button>
+          <button id="restartLevel" type="button">↻ Restart Level</button>
+          <button id="restartGame" type="button">↻ Restart Game</button>
         </div>
       </div>
     </header>
@@ -1019,9 +1206,11 @@
           </div>
           <img class="level-two-greg" id="levelTwoGreg" src="./happy_greg.png" alt="Greg sitting on top of the rocket">
           <button class="rocket-cola-slot" id="colaBottleDisplay" type="button" aria-label="Drop the cola gummy power-up beneath the rocket">
-            <img src="./assets/cola-single.png" alt="">
-            <i class="cola-cap" aria-hidden="true"></i>
-            <span>Cola power-up slot</span>
+            <span class="cola-gummy-rig">
+              <img src="./assets/cola-single.png" alt="">
+              <i class="cola-cap" aria-hidden="true"></i>
+            </span>
+            <span hidden>Cola power-up slot</span>
           </button>
         </div>
         <div class="rocket-egg-target" id="rocketEggTarget" aria-label="Launch target">
@@ -1032,6 +1221,23 @@
           <p id="colaShakeInstruction">Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.</p>
           <div class="cola-shake-meter" id="colaShakeMeter" role="progressbar" aria-label="Cola bottle fizz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="cola-shake-fill" id="colaShakeFill"></div>
+          </div>
+        </div>
+      </section>
+      <section class="level-three-scene" id="levelThreeScene" aria-label="Level three: cast a spell to pop the egg jar lid" hidden>
+        <img class="level-three-background" src="./backgroun3_nolid.jpeg" alt="Greg standing beside a jar of egg-family gummies">
+        <img class="jar-lid" id="jarLid" src="./lid.png" alt="The lid on the family egg jar">
+        <div class="spell-sparkles" id="spellSparkles" aria-hidden="true"></div>
+        <button class="spell-ring" id="smurfSpellSlot" type="button" aria-label="Drop three Smurf gummies onto the white witchcraft star">
+          <span id="smurfSpellText">Place 3 Smurfs</span>
+          <span class="smurf-star-slot" data-smurf-slot="0"></span>
+          <span class="smurf-star-slot" data-smurf-slot="1"></span>
+          <span class="smurf-star-slot" data-smurf-slot="2"></span>
+        </button>
+        <div class="spell-controls">
+          <p id="spellInstruction">Open the bag and drag your Smurfs into the casting ring.</p>
+          <div class="spell-meter" id="spellMeter" role="progressbar" aria-label="Spell power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="spell-meter-fill" id="spellMeterFill"></div>
           </div>
         </div>
       </section>
@@ -1123,6 +1329,9 @@
       let levelTwoLaunched = false;
       let levelTwoComplete = false;
       let colaBottleLoaded = false;
+      let colaBottleInverted = false;
+      let colaInversionProgress = 0;
+      let colaInversionOrigin = null;
       let colaRequiredNoticeShown = false;
       let colaShakePower = 0;
       let previousColaPot = null;
@@ -1136,6 +1345,12 @@
       let rocketVelocityY = -0.15;
       let levelTwoLanded = false;
       let gregEscapeOrigin = null;
+      let levelThreeActive = false;
+      let levelThreeComplete = false;
+      let smurfSpellLoaded = false;
+      let smurfPlacedCount = 0;
+      let spellPower = 0;
+      let previousSpellPot = null;
       let previousRocketFrame = null;
       const colaShakeThreshold = 1800;
       const colaLaunchReadyAt = 80;
@@ -1178,6 +1393,7 @@
       let unlockAnimation = null;
       let gregEscapeAnimation = null;
       let lockOpenAnimation = null;
+      let lockOpenHoldTimer = null;
       let gregHappyAnimation = null;
       let popupTimer = null;
       let handPointerDown = false;
@@ -1261,13 +1477,15 @@
         colaShakePower = 0;
         previousColaPot = null;
         colaBottleLoaded = false;
+        colaBottleInverted = false;
+        colaInversionProgress = 0;
         levelTwoLaunched = false;
         levelTwoComplete = false;
         levelTwoLanded = false;
         $("rocketFire").classList.remove("is-burning");
         $("scene").classList.add("is-level-two");
         $("levelTwoScene").hidden = false;
-        $("gameTitle").textContent = "Level 2: Rocket Launch! 🚀";
+        $("gameTitle").textContent = "Level 2";
         $("levelTwoScene").classList.remove("is-launching");
         $("rocketRig").classList.remove("is-flying");
         $("rocketRig").style.left = "";
@@ -1280,14 +1498,86 @@
         $("levelTwoGreg").style.top = "21%";
         $("levelTwoGreg").style.transform = "translate(-50%, -50%)";
         $("levelTwoGreg").hidden = false;
-        $("colaShakeInstruction").textContent = "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.";
-        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking", "is-ready", "is-popping");
+        $("colaShakeInstruction").textContent = "The rocket is missing a bottle of cola fuel. Do you have a replacement in your bag?";
+        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking", "is-ready", "is-popping", "is-inverted");
         $("colaBottleDisplay").querySelector("img").hidden = false;
-        $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
+        $("colaBottleDisplay").querySelector(".cola-gummy-rig").style.transform = "none";
+        $("colaBottleDisplay").querySelector("span[hidden]").textContent = "Cola power-up slot";
         gregEscapeOrigin = null;
         scatterEmptyColaBottles();
         updateColaShakeMeter();
-        $("progress").textContent = "Level 2: load cola beneath the rocket, shake with POT 3 until the meter is red, then click the cola gummy to pop the cap.";
+        $("progress").textContent = "The rocket is missing a bottle of cola fuel. Do you have a replacement in your bag?";
+        say("The rocket is missing a bottle of cola fuel. Do you have a replacement in your bag?", "popup", 6000, "./happy_greg.png");
+      }
+
+      function enterLevelThree() {
+        levelTwoActive = false;
+        levelThreeActive = true;
+        levelThreeComplete = false;
+        smurfSpellLoaded = false;
+        smurfPlacedCount = 0;
+        clearPlacedSmurfs();
+        spellPower = 0;
+        previousSpellPot = null;
+        if (inventoryOpen) setInventoryOpen(false);
+        $("scene").classList.remove("is-level-two");
+        $("scene").classList.add("is-level-three");
+        $("levelTwoScene").hidden = true;
+        $("levelThreeScene").hidden = false;
+        $("gameTitle").textContent = "Level 3";
+        $("jarLid").classList.remove("is-popping");
+        $("jarLid").style.opacity = "";
+        $("smurfSpellSlot").classList.remove("is-charging");
+        $("spellSparkles").classList.remove("is-active");
+        $("smurfSpellText").textContent = "Place 3 Smurfs";
+        $("spellInstruction").textContent = "Open the bag and drag Smurfs individually onto the triangle positions of the star.";
+        updateSpellMeter();
+        $("progress").textContent = "Level 3: load Smurfs into the casting ring, find the Smurf knob on the controller and turn it to charge the spell, then pop the jar lid.";
+        say("Greg found the egg jar! Load Smurfs into the casting ring, then find the Smurf knob on the controller.", "popup", 5000, "./happy_greg.png");
+      }
+
+      function clearPlacedSmurfs() {
+        document.querySelectorAll(".smurf-star-slot").forEach((slot) => slot.replaceChildren());
+      }
+
+      function updateSpellMeter() {
+        const percentage = Math.min(100, spellPower);
+        $("spellMeterFill").style.width = `${percentage}%`;
+        $("spellMeter").setAttribute("aria-valuenow", String(percentage));
+        const complete = smurfPlacedCount >= 3;
+        $("smurfSpellSlot").classList.toggle("is-charging", complete && percentage > 0 && percentage < 100);
+        $("smurfSpellSlot").classList.toggle("is-ready", complete && percentage >= 100);
+        $("spellSparkles").classList.toggle("is-active", complete && percentage >= 20);
+      }
+
+      function popJarLid() {
+        if (!levelThreeActive || !smurfSpellLoaded || levelThreeComplete) return;
+        levelThreeComplete = true;
+        $("jarLid").classList.add("is-popping");
+        $("smurfSpellSlot").classList.remove("is-charging");
+        $("spellSparkles").classList.remove("is-active");
+        $("spellInstruction").textContent = "The lid popped! Greg opened the way back to his family!";
+        $("progress").textContent = "Level 3 complete! Greg popped the egg jar lid.";
+        $("smurfSpellText").textContent = "Spell complete!";
+        say("The lid flew off! Greg's family is finally reunited!", "popup", 8000, "./happy_greg.png");
+      }
+
+      function applySmurfPot(value) {
+        if (!levelThreeActive || smurfPlacedCount < 3 || levelThreeComplete || !Number.isFinite(value)) return;
+        if (previousSpellPot === null) {
+          previousSpellPot = value;
+          return;
+        }
+        const movement = Math.abs(value - previousSpellPot);
+        previousSpellPot = value;
+        if (movement < 18) return;
+        spellPower = Math.min(100, spellPower + Math.min(12, movement / 18 * 4));
+        updateSpellMeter();
+        if (spellPower >= 100) {
+          $("spellInstruction").textContent = "The spell is fully twisted. Click the casting ring to release it!";
+          $("progress").textContent = "The spell is ready. Click the Smurf casting ring.";
+          $("smurfSpellText").textContent = "Release the spell!";
+        }
       }
 
       function updateColaShakeMeter() {
@@ -1295,7 +1585,7 @@
         $("colaShakeFill").style.width = `${percentage}%`;
         $("colaShakeMeter").setAttribute("aria-valuenow", String(percentage));
         $("colaShakeMeter").classList.toggle("is-red-zone", percentage >= colaLaunchReadyAt);
-        const ready = colaBottleLoaded && percentage >= colaLaunchReadyAt && !levelTwoLaunched;
+        const ready = colaBottleLoaded && percentage >= colaLaunchReadyAt && colaBottleInverted && !levelTwoLaunched;
         $("colaBottleDisplay").classList.toggle("is-ready", ready);
       }
 
@@ -1308,19 +1598,47 @@
         const movement = Math.abs(value - previousColaPot);
         previousColaPot = value;
         if (movement < 24) return;
-        colaShakePower = Math.min(colaShakeThreshold, colaShakePower + Math.min(movement, 300));
-        $("colaBottleDisplay").classList.add("is-shaking");
-        if (colaBottleShakeTimer !== null) clearTimeout(colaBottleShakeTimer);
-        colaBottleShakeTimer = window.setTimeout(() => {
-          colaBottleShakeTimer = null;
-          $("colaBottleDisplay").classList.remove("is-shaking");
-        }, 220);
-        const wasReady = $("colaBottleDisplay").classList.contains("is-ready");
-        updateColaShakeMeter();
-        if (!wasReady && $("colaBottleDisplay").classList.contains("is-ready")) {
-          $("colaShakeInstruction").textContent = "The engine is charged. Pop the bottle cap to launch the rocket.";
-          $("progress").textContent = "The cola is in the red zone. Click the cola gummy to pop the cap.";
-          say("Pop the bottle cap to launch the rocket!", "popup");
+        const percentageBefore = Math.round((colaShakePower / colaShakeThreshold) * 100);
+        const fizzReady = percentageBefore >= colaLaunchReadyAt;
+        const knob = normalizedPot(value);
+
+        if (!fizzReady) {
+          colaShakePower = Math.min(colaShakeThreshold, colaShakePower + Math.min(movement, 300));
+          $("colaBottleDisplay").classList.add("is-shaking");
+          if (colaBottleShakeTimer !== null) clearTimeout(colaBottleShakeTimer);
+          colaBottleShakeTimer = window.setTimeout(() => {
+            colaBottleShakeTimer = null;
+            $("colaBottleDisplay").classList.remove("is-shaking");
+          }, 220);
+          updateColaShakeMeter();
+          if (percentageBefore < colaLaunchReadyAt && Math.round((colaShakePower / colaShakeThreshold) * 100) >= colaLaunchReadyAt) {
+            $("colaBottleDisplay").classList.remove("is-shaking");
+            $("colaShakeInstruction").textContent = "The fizz is built up. Find the cola knob and turn it until the bottle is upside down.";
+            $("progress").textContent = "The cola is in the red zone. Turn the cola knob until the bottle is upside down.";
+            say("The fizz is ready. Now turn the cola knob until the bottle is upside down.", "popup");
+          }
+          return;
+        }
+
+        if (!colaBottleInverted) {
+          colaInversionProgress = Math.min(1200, colaInversionProgress + Math.min(movement, 300));
+          const bottleRig = $("colaBottleDisplay").querySelector(".cola-gummy-rig");
+          const inversionAmount = Math.min(1, colaInversionProgress / 900);
+          const visualAngle = Math.round(inversionAmount * 180);
+          bottleRig.style.transform = `rotate(${visualAngle}deg)`;
+
+          if (colaInversionProgress >= 900) {
+            colaBottleInverted = true;
+            $("colaBottleDisplay").classList.add("is-inverted");
+            $("colaBottleDisplay").classList.remove("is-shaking");
+            $("colaShakeInstruction").textContent = "The cola is upside down and fully fizzy. Click the gummy to pop the cap and launch.";
+            $("progress").textContent = "The cola is ready. Click the gummy to pop the cap and launch.";
+            say("The cola is upside down and fizzy. Click the gummy to pop the cap!", "popup");
+          } else {
+            $("colaShakeInstruction").textContent = "The fizz is ready. Keep turning the cola knob farther until the bottle is fully upside down.";
+            $("progress").textContent = "Turn the same cola knob until the bottle rotates upside down.";
+          }
+          updateColaShakeMeter();
         }
       }
 
@@ -1352,10 +1670,11 @@
 
       function launchRocket() {
         if (!levelTwoActive || !colaBottleLoaded || levelTwoLaunched ||
-            Math.round((colaShakePower / colaShakeThreshold) * 100) < colaLaunchReadyAt) return;
+            Math.round((colaShakePower / colaShakeThreshold) * 100) < colaLaunchReadyAt ||
+            !colaBottleInverted) return;
         levelTwoLaunched = true;
         updateColaShakeMeter();
-        $("colaShakeInstruction").textContent = "Whoosh! Steer with POT 1.";
+        $("colaShakeInstruction").textContent = "The rocket launched and is bouncing toward the egg jar!";
         const rocketRig = $("rocketRig");
         rocketRig.classList.add("is-flying");
         rocketRig.style.left = "29%";
@@ -1399,59 +1718,80 @@
           : Math.min((time - previousRocketFrame) / 1000, 0.05);
         previousRocketFrame = time;
         rocketFlightTime += delta;
-        const sceneBounds = $("levelTwoScene").getBoundingClientRect();
+
         const rocket = $("rocketRig");
-        const eggBounds = $("rocketEggTarget").getBoundingClientRect();
-        const rocketHeight = rocket.offsetHeight / sceneBounds.height;
-        const aimX = (eggBounds.left + eggBounds.width / 2 - sceneBounds.left) / sceneBounds.width;
-        const aimY = (eggBounds.top + eggBounds.height / 2 - sceneBounds.top) / sceneBounds.height + rocketHeight * 0.45;
-        const targetVelocityX = Math.max(-0.35, Math.min(0.35, (aimX - rocketX) * 1.5));
-        const targetVelocityY = Math.max(-0.35, Math.min(0.35, (aimY - rocketY) * 1.5));
-        rocketVelocityX += (targetVelocityX - rocketVelocityX) * Math.min(1, 3 * delta);
-        rocketVelocityY += (targetVelocityY - rocketVelocityY) * Math.min(1, 3 * delta);
-        rocketVelocityY += Math.sin(rocketFlightTime * 2.4) * 0.05 * delta;
-        rocketX += rocketVelocityX * delta;
-        rocketY += rocketVelocityY * delta;
-        const minX = rocket.offsetWidth / (2 * sceneBounds.width);
-        const maxX = 1 - minX;
-        const minY = rocket.offsetHeight / (2 * sceneBounds.height);
-        const maxY = 1 - minY;
-        if (rocketX < minX || rocketX > maxX) {
-          rocketX = Math.max(minX, Math.min(maxX, rocketX));
-          rocketVelocityX = -rocketVelocityX * 0.5;
+        const duration = 3.2;
+        const flightProgress = Math.min(1, rocketFlightTime / duration);
+        const landingX = 0.22;
+        const landingY = 0.46;
+        const firstBounce = 0.62;
+
+        let x;
+        let y;
+        if (flightProgress < firstBounce) {
+          const liftProgress = flightProgress / firstBounce;
+          const eased = liftProgress * liftProgress * (3 - 2 * liftProgress);
+          x = 0.29 + (landingX - 0.29) * eased;
+          y = 0.66 + (0.16 - 0.66) * eased;
+        } else {
+          const bounceProgress = (flightProgress - firstBounce) / (1 - firstBounce);
+          x = landingX + Math.sin(bounceProgress * Math.PI * 2) * 0.018;
+          const bounceHeight = Math.max(0, Math.sin(bounceProgress * Math.PI * 3)) * (1 - bounceProgress) * 0.13;
+          y = landingY - bounceHeight;
         }
-        if (rocketY < minY || rocketY > maxY) {
-          rocketY = Math.max(minY, Math.min(maxY, rocketY));
-          rocketVelocityY = -rocketVelocityY * 0.5;
-        }
-        rocket.style.left = `${rocketX * 100}%`;
-        rocket.style.top = `${rocketY * 100}%`;
-        rocket.style.transform =
-          `translate(-50%, -50%) rotate(${rocketVelocityX * 12}deg)`;
-        const target = $("rocketEggTarget").getBoundingClientRect();
-        const rocketBounds = rocket.getBoundingClientRect();
-        const rocketTipX = rocketBounds.left + rocketBounds.width / 2;
-        const rocketTipY = rocketBounds.top + rocketBounds.height * 0.05;
-        if (rocketTipX >= target.left && rocketTipX <= target.right &&
-            rocketTipY >= target.top && rocketTipY <= target.bottom) {
+
+        rocketX = x;
+        rocketY = y;
+        rocket.style.left = `${x * 100}%`;
+        rocket.style.top = `${y * 100}%`;
+        const scale = 0.72 + (1 - flightProgress) * 0.18;
+        const tilt = Math.sin(rocketFlightTime * 5) * (1 - flightProgress) * 9;
+        rocket.style.transform = `translate(-50%, -50%) scale(${scale}) rotate(${tilt}deg)`;
+
+        if (flightProgress >= 1) {
           levelTwoLanded = true;
           rocketFlightFrame = null;
           rocketVelocityX = 0;
           rocketVelocityY = 0;
+          rocketX = landingX;
+          rocketY = landingY;
+          rocket.style.left = `${landingX * 100}%`;
+          rocket.style.top = `${landingY * 100}%`;
+          rocket.style.width = "clamp(78px, 10%, 118px)";
+          rocket.style.height = "24%";
+          rocket.style.transform = "translate(-50%, -50%) scale(.72)";
           $("rocketFire").classList.add("is-burning");
-          $("colaShakeInstruction").textContent = "The rocket landed in the egg jar, but it's on fire! Turn POT 1 to move Greg out of the rocket.";
-          $("progress").textContent = "The rocket is on fire! Turn POT 1 to move Greg out.";
+          $("colaShakeInstruction").textContent = "The rocket bounced beside the egg jar and is on fire! Find the Greg knob on the controller and turn it to move Greg out of the rocket.";
+          $("progress").textContent = "The rocket is on fire beside the egg jar! Move Greg with his knob.";
           return;
         }
+
         rocketFlightFrame = requestAnimationFrame(updateRocketFlight);
       }
+
+      $("smurfSpellSlot").addEventListener("click", () => {
+        if (!levelThreeActive || levelThreeComplete) return;
+        if (!smurfSpellLoaded) {
+          say("Load Smurfs from your inventory into the casting ring first.", "popup");
+          return;
+        }
+        if (spellPower < 100) {
+          say("Find the Smurf knob on the controller and turn it until the spell meter reaches 100%.", "popup");
+          return;
+        }
+        popJarLid();
+      });
 
       $("colaBottleDisplay").addEventListener("click", () => {
         if (!levelTwoActive || levelTwoLaunched || !colaBottleLoaded) return;
         const slot = $("colaBottleDisplay");
         if (slot.classList.contains("is-popping")) return;
         if (!slot.classList.contains("is-ready")) {
-          say("Shake the cola with POT 3 until the meter is red first.", "popup");
+          if (colaBottleInverted) {
+            say("Build the fizz with the cola knob until the meter is red, then the bottle can launch.", "popup");
+          } else {
+            say("Find the cola knob on the controller and turn it back and forth until the fizz is red, then turn the bottle upside down.", "popup");
+          }
           return;
         }
         slot.classList.add("is-popping");
@@ -1466,10 +1806,13 @@
         const progress = Math.min(1, Math.max(0, Math.abs(offset) - deadZone) / 0.3);
         const direction = offset < 0 ? -1 : 1;
         $("levelTwoGreg").style.left = `${50 + direction * progress * 85}%`;
-        if (progress >= 1) {
+        if (progress >= 1 && !levelTwoComplete) {
           levelTwoComplete = true;
           $("colaShakeInstruction").textContent = "Greg escaped the fire and reached his family's egg jar! Level 2 complete!";
           $("progress").textContent = "Level 2 complete! Greg reached the family egg jar.";
+          window.setTimeout(() => {
+            if (levelTwoComplete && !levelThreeActive) enterLevelThree();
+          }, 2200);
         }
       }
 
@@ -1554,17 +1897,18 @@
       function applyPotValues(values) {
         potValues = values;
         if (values.some((value) => value > 1023)) potMaximum = 4095;
-        setArduinoStatus("Arduino connected");
-        $("potReadings").textContent = values.map((value, index) => `P${index + 1}: ${value}`).join(" · ");
+        setArduinoStatus("Controller connected");
+        $("potReadings").textContent = values.map((value, index) => `Knob ${index + 1}: ${value}`).join(" · ");
         applyGregPot(values[0]);
         applyKeyPot(values[1]);
         applyColaPot(values[2]);
+        applySmurfPot(values[3]);
       }
 
       async function readArduino(port) {
         const decoder = new TextDecoder();
         let reader = null;
-        let disconnectMessage = "Arduino disconnected; close Serial Monitor before reconnecting.";
+        let disconnectMessage = "Controller disconnected; close Serial Monitor before reconnecting.";
         try {
           reader = port.readable.getReader();
           serialReader = reader;
@@ -1580,18 +1924,18 @@
               if (values) {
                 applyPotValues(values);
               } else if (line) {
-                setArduinoStatus("Connected; waiting for six labeled pot readings.");
+                setArduinoStatus("Controller connected; waiting for six knob readings.");
               }
               newline = serialBuffer.indexOf("\n");
             }
             if (serialBuffer.length > 2048) {
               serialBuffer = "";
-              setArduinoStatus("Connected; waiting for a complete pot reading.");
+              setArduinoStatus("Controller connected; waiting for a complete knob reading.");
             }
           }
         } catch (error) {
           if (!serialStopRequested) {
-            disconnectMessage = `Arduino connection lost: ${error instanceof Error ? error.message : String(error)}`;
+            disconnectMessage = `Controller connection lost: ${error instanceof Error ? error.message : String(error)}`;
           }
         } finally {
           if (reader) reader.releaseLock();
@@ -1600,18 +1944,18 @@
             await port.close();
           } catch (error) {
             if (!serialStopRequested) {
-              disconnectMessage = `Could not close the Arduino port: ${error instanceof Error ? error.message : String(error)}`;
+              disconnectMessage = `Could not close the controller port: ${error instanceof Error ? error.message : String(error)}`;
             }
           }
           if (serialPort === port) serialPort = null;
-          if (serialStopRequested) disconnectMessage = "Arduino disconnected.";
+          if (serialStopRequested) disconnectMessage = "Controller disconnected.";
           serialStopRequested = false;
           serialReadTask = null;
           potValues = Array(6).fill(null);
           previousKeyPotAngle = null;
           $("potReadings").textContent = "";
           $("arduinoConnect").disabled = false;
-          $("arduinoConnect").textContent = "Connect Arduino";
+          $("arduinoConnect").textContent = "Connect Controller";
           setArduinoStatus(disconnectMessage);
         }
       }
@@ -1627,17 +1971,17 @@
           } catch (error) {
             serialStopRequested = false;
             button.disabled = false;
-            setArduinoStatus(`Could not disconnect Arduino: ${error instanceof Error ? error.message : String(error)}`);
+            setArduinoStatus(`Could not disconnect the controller: ${error instanceof Error ? error.message : String(error)}`);
           }
           return;
         }
         if (!("serial" in navigator)) {
           setArduinoStatus("Web Serial is unavailable; use Chrome or Edge on HTTPS or localhost.");
-          say("I can't read the Arduino in this browser. Please use Chrome or Edge on HTTPS or localhost.", "popup");
+          say("I can't read the controller in this browser. Please use Chrome or Edge on HTTPS or localhost.", "popup");
           return;
         }
         button.disabled = true;
-        setArduinoStatus("Choose the Arduino port…");
+        setArduinoStatus("Choose the controller port…");
         try {
           const port = await navigator.serial.requestPort();
           await port.open({ baudRate: 115200 });
@@ -1646,15 +1990,15 @@
           previousKeyPotAngle = null;
           serialBuffer = "";
           $("potReadings").textContent = "";
-          button.textContent = "Disconnect Arduino";
-          setArduinoStatus("Connected; waiting for six labeled pot readings.");
+          button.textContent = "Disconnect Controller";
+          setArduinoStatus("Controller connected; waiting for six knob readings.");
           serialReadTask = readArduino(port);
         } catch (error) {
           button.disabled = false;
           const message = error instanceof Error ? error.message : String(error);
           setArduinoStatus(error instanceof DOMException && error.name === "NotFoundError"
-            ? "Arduino connection cancelled."
-            : `Could not connect to Arduino: ${message}. Close Serial Monitor and retry.`);
+            ? "Controller connection cancelled."
+            : `Could not connect to the controller: ${message}. Close Serial Monitor and retry.`);
         }
       });
 
@@ -1940,10 +2284,8 @@
         positionNextLevelArrow(sceneBounds);
         $("progress").textContent = "Greg is ready for his mission. Roll him off the right end of the table to begin Level 1.";
         if (missionReadyTimer !== null) clearTimeout(missionReadyTimer);
-        missionReadyTimer = window.setTimeout(() => {
-          missionReadyTimer = null;
-          say("Greg is ready to embark on his mission to reunite with his family. Roll him off the end of the table to begin Level 1.", "popup", 6000, "./happy_greg.png");
-        }, 3000);
+        missionReadyTimer = null;
+        say("Find Greg's knob on the controller and use it to roll Greg off the table and begin Level 2.", "popup", 6000, "./happy_greg.png");
       }
 
       function updateInventoryEntry(slot) {
@@ -1974,10 +2316,23 @@
           itemButton.append(image);
         });
         slot.dataset.count = String(count);
-        countBadge.textContent = `${count}/${maxCount}`;
-        countBadge.classList.toggle("is-complete", count >= maxCount);
+        itemButton.querySelectorAll(".inventory-used-mark").forEach((mark) => mark.remove());
+        const usedCompletely = count === 0 && (item !== "Haribo Key" || (item === "Haribo Key" && unlocked));
+        if (usedCompletely) {
+          const tick = document.createElement("span");
+          tick.className = "inventory-used-mark";
+          tick.textContent = "✓";
+          tick.setAttribute("aria-hidden", "true");
+          itemButton.append(tick);
+          countBadge.textContent = "✓";
+        } else {
+          countBadge.textContent = `${count}/${maxCount}`;
+        }
+        countBadge.classList.toggle("is-complete", usedCompletely || count >= maxCount);
         countBadge.hidden = false;
-        itemButton.setAttribute("aria-label", `${item}, quantity ${count}, inventory slot ${slotNumber}. ${action}.`);
+        itemButton.setAttribute("aria-label", usedCompletely
+          ? `${item} has been used, inventory slot ${slotNumber}.`
+          : `${item}, quantity ${count}, inventory slot ${slotNumber}. ${action}.`);
       }
 
       function updateEmptyInventoryCounts() {
@@ -2205,7 +2560,7 @@
             () => fallingItem.remove()
           );
         }
-        clearScoopedItem("Stop wasting my candy! You're making a mess!");
+        clearScoopedItem("Don't make a mess, the shop-keep will get angry!");
       }
 
       function animateCandyIntoBag(item, scoopPosition, sceneBounds, contentsBounds, placement, onFinish) {
@@ -2375,8 +2730,19 @@
         if (variants.length > 0) {
           slot.dataset.variants = JSON.stringify(variants);
           updateInventoryEntry(slot);
+        } else if (item !== "Haribo Key") {
+          slot.dataset.variants = JSON.stringify([]);
+          slot.dataset.item = item;
+          slot.dataset.count = "0";
+          updateInventoryEntry(slot);
+        } else if (item === "Haribo Key" && unlocked) {
+          slot.dataset.variants = JSON.stringify([]);
+          slot.dataset.item = item;
+          slot.dataset.count = "0";
+          updateInventoryEntry(slot);
         } else {
           itemButton.querySelectorAll(".inventory-item-image").forEach((image) => image.remove());
+          itemButton.querySelectorAll(".inventory-used-mark").forEach((mark) => mark.remove());
           delete slot.dataset.item;
           delete slot.dataset.count;
           delete slot.dataset.variants;
@@ -3094,7 +3460,41 @@
         const dragged = inventoryDragMoved;
         if (dragged) {
           suppressNextInventoryClick = true;
-          if (levelTwoActive) {
+          if (levelThreeActive) {
+            const ring = $("smurfSpellSlot").getBoundingClientRect();
+            const hitboxMargin = 20;
+            const droppedOnRing = event.clientX >= ring.left - hitboxMargin && event.clientX <= ring.right + hitboxMargin &&
+              event.clientY >= ring.top - hitboxMargin && event.clientY <= ring.bottom + hitboxMargin;
+            if (draggedItem === "Haribo Smurfs" && droppedOnRing && smurfPlacedCount < 3) {
+              const slotIndex = smurfPlacedCount;
+              removeInventoryItem(draggedItem);
+              const smurfImage = document.createElement("img");
+              smurfImage.src = getInventoryDragAsset(draggedItem);
+              smurfImage.alt = "";
+              smurfImage.draggable = false;
+              document.querySelector(`[data-smurf-slot="${slotIndex}"]`).append(smurfImage);
+              smurfPlacedCount += 1;
+              smurfSpellLoaded = smurfPlacedCount >= 3;
+              previousSpellPot = null;
+              if (smurfPlacedCount < 3) {
+                $("smurfSpellText").textContent = `${smurfPlacedCount}/3 placed`;
+                $("spellInstruction").textContent = `Place ${3 - smurfPlacedCount} more Smurf${3 - smurfPlacedCount === 1 ? "" : "s"} on the triangle positions of the star.`;
+                $("progress").textContent = `${smurfPlacedCount} of 3 Smurfs placed.`;
+                say(`${smurfPlacedCount} of 3 Smurfs placed.`, "popup");
+              } else {
+                $("smurfSpellText").textContent = "Star ready";
+                $("spellInstruction").textContent = "Find the Smurf knob on the controller and turn it to charge the blue star.";
+                $("progress").textContent = "All 3 Smurfs placed. Turn the Smurf knob until the star stays blue.";
+                updateSpellMeter();
+                say("The three Smurfs are placed. Turn the Smurf knob to charge the star.", "popup");
+              }
+              if (smurfPlacedCount >= 3 && inventoryOpen) setInventoryOpen(false);
+            } else {
+              say(draggedItem === "Haribo Smurfs"
+                ? "Place the Smurfs individually on the three triangle positions of the white witchcraft star."
+                : "Only Smurfs can fuel this lid-opening spell.", "popup");
+            }
+          } else if (levelTwoActive) {
             const bottle = $("colaBottleDisplay").getBoundingClientRect();
             const hitboxMargin = 20; // Increase hitbox by 20px on each side
             const droppedOnBottle = event.clientX >= (bottle.left - hitboxMargin) && event.clientX <= (bottle.right + hitboxMargin) &&
@@ -3105,12 +3505,12 @@
               previousColaPot = null;
               $("colaBottleDisplay").classList.add("is-loaded");
               $("colaBottleDisplay").querySelector("img").hidden = false;
-              $("colaBottleDisplay").querySelector("span").textContent = "Power-up loaded";
-              $("colaShakeInstruction").textContent = "Turn POT 3 to build up the fizz.";
-              $("progress").textContent = "Engine refilled. Turn POT 3 until the meter is red.";
+              $("colaBottleDisplay").querySelector("span[hidden]").textContent = "Power-up loaded";
+              $("colaShakeInstruction").textContent = "Step 1: use the cola knob to shake the bottle back and forth until the fizz meter is red.";
+              $("progress").textContent = "Cola loaded. Shake it with the cola knob for red fizz, then turn the same knob until the bottle is upside down.";
               updateColaShakeMeter();
               if (inventoryOpen) setInventoryOpen(false);
-              say("Engine refilled. Turn POT 3 to build up the fizz.");
+              say("Cola loaded. Shake it with the cola knob until the fizz meter is red.");
             } else {
               say(draggedItem === "Haribo Cola Bottles"
                 ? "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine."
@@ -3168,7 +3568,9 @@
         const slot = slotButton?.closest(".inventory-entry");
         if (!slot || !inventoryOpen || (complete && !gregIsFree) || scooping) return;
         if (slot.dataset.item === "Haribo Key") {
-          say("Drag the key from your inventory and drop it on the padlock.");
+          say(unlocked
+            ? "The key is complete and used. Greg can now be freed."
+            : "Drag the key from your inventory and drop it on the padlock.");
           return;
         }
         if (slot.dataset.item) {
@@ -3185,75 +3587,82 @@
         keyInserted = false;
         unlocked = true;
         const keyItem = $("keyItem");
-        keyItem.hidden = true;
-        removeInventoryItem("Haribo Key");
-        $("lockClosed").hidden = true;
+        const lockClosed = $("lockClosed");
         const lockOpen = $("lockOpen");
-        lockOpen.hidden = false;
-        const openingAnimation = lockOpen.animate([
-          { transform: "scale(.8)" },
-          { transform: "scale(1.12)" },
-          { transform: "scale(1)" }
-        ], { duration: 260, easing: "ease-out" });
-        lockOpenAnimation = openingAnimation;
-        openingAnimation.onfinish = () => {
-          if (lockOpenAnimation !== openingAnimation) return;
-          lockOpenAnimation = null;
-          lockOpen.hidden = true;
 
-          const happyGreg = $("happyGreg");
-          const scene = $("scene").getBoundingClientRect();
-          const startX = scene.width * 0.135;
-          const startY = scene.height * 0.58;
-          $("sadGreg").hidden = true;
-          happyGreg.hidden = false;
-          happyGreg.style.left = `${startX}px`;
-          happyGreg.style.top = `${startY}px`;
-          happyGreg.style.transform = "translate(-50%, -50%)";
-          const gregAnimation = happyGreg.animate([
-            {
-              left: `${startX}px`,
-              top: `${startY}px`,
-              transform: "translate(-50%, -50%) scale(.9)",
-              offset: 0
-            },
-            {
-              left: `${startX}px`,
-              top: `${startY}px`,
-              transform: "translate(-50%, -50%) rotate(8deg) scale(1.12)",
-              offset: 0.45
-            },
-            {
-              left: `${startX}px`,
-              top: `${startY}px`,
-              transform: "translate(-50%, -50%) scale(1)",
-              offset: 1
-            }
-          ], { duration: 900, easing: "ease-in-out" });
-          gregHappyAnimation = gregAnimation;
-          gregAnimation.onfinish = () => {
-            if (gregHappyAnimation !== gregAnimation) return;
-            happyGreg.style.left = `${startX}px`;
-            happyGreg.style.top = `${startY}px`;
-            happyGreg.style.transform = "translate(-50%, -50%)";
-            gregHappyAnimation = null;
-            unlocking = false;
-            $("progress").textContent = "Greg is happy and the lock is open. Click the eggs tub to free him.";
-            say("The lock opens and Greg is smiling. Click the eggs tub to free him.");
+        const keyTurnAnimation = keyItem.animate([
+          { transform: "translate(-50%, -50%) rotate(90deg) scale(2)" },
+          { transform: "translate(-50%, -50%) rotate(120deg) scale(2.08)" }
+        ], { duration: 300, easing: "ease-out" });
+
+        lockClosed.animate([
+          { transform: "scale(2.4)" },
+          { transform: "scale(2.48) rotate(-4deg)" },
+          { transform: "scale(2.48) rotate(4deg)" },
+          { transform: "scale(2.4)" }
+        ], { duration: 300, easing: "ease-in-out" });
+
+        window.setTimeout(() => {
+          keyTurnAnimation.cancel();
+          keyItem.hidden = true;
+          lockClosed.hidden = true;
+          lockOpen.hidden = false;
+          lockOpen.style.transform = "scale(.35)";
+
+          const openingAnimation = lockOpen.animate([
+            { transform: "scale(.35)" },
+            { transform: "scale(1.25) rotate(-4deg)" },
+            { transform: "scale(1)" }
+          ], { duration: 520, easing: "cubic-bezier(.2,.75,.25,1)" });
+          lockOpenAnimation = openingAnimation;
+
+          openingAnimation.onfinish = () => {
+            if (lockOpenAnimation !== openingAnimation) return;
+            lockOpenAnimation = null;
+            lockOpenHoldTimer = window.setTimeout(() => {
+              lockOpenHoldTimer = null;
+              lockOpen.hidden = true;
+
+              const happyGreg = $("happyGreg");
+              const scene = $("scene").getBoundingClientRect();
+              const startX = scene.width * 0.135;
+              const startY = scene.height * 0.58;
+              $("sadGreg").hidden = true;
+              happyGreg.hidden = false;
+              happyGreg.style.left = `${startX}px`;
+              happyGreg.style.top = `${startY}px`;
+              happyGreg.style.transform = "translate(-50%, -50%)";
+
+              const gregAnimation = happyGreg.animate([
+                { left: `${startX}px`, top: `${startY}px`, transform: "translate(-50%, -50%) scale(.9)", offset: 0 },
+                { left: `${startX}px`, top: `${startY}px`, transform: "translate(-50%, -50%) rotate(8deg) scale(1.12)", offset: 0.45 },
+                { left: `${startX}px`, top: `${startY}px`, transform: "translate(-50%, -50%) scale(1)", offset: 1 }
+              ], { duration: 900, easing: "ease-in-out" });
+              gregHappyAnimation = gregAnimation;
+
+              gregAnimation.onfinish = () => {
+                if (gregHappyAnimation !== gregAnimation) return;
+                happyGreg.style.left = `${startX}px`;
+                happyGreg.style.top = `${startY}px`;
+                happyGreg.style.transform = "translate(-50%, -50%)";
+                gregHappyAnimation = null;
+                unlocking = false;
+                $("progress").textContent = "Greg is free! Click the eggs tub to continue.";
+                say("The lock opens and Greg is free!", "popup", 3000, "./happy_greg.png");
+              };
+            }, 650);
           };
-        };
-        say("The key turns and the lock clicks open.");
+        }, 300);
+
+        removeInventoryItem("Haribo Key");
+        checkInventoryPrepared();
+        say("The key turns; now the lock is opening!", "popup", 3000, "./happy_greg.png");
       }
 
       $("lockTarget").addEventListener("click", () => {
         if (complete || unlocked || scooping) return;
         if (keyInserted) {
-          if (!serialPort) {
-            setKeyAngle(keyAngle + 30);
-            if (keyInserted) {
-              say(`The key is at ${Math.round(keyAngle)}°. Turn POT 2 to 90°, or click the lock again.`, "popup", 60000);
-            }
-          }
+          say("Find the key knob on the controller and turn it to turn the candy key into the lock.", "popup", 60000);
           return;
         }
         if (unlocking) return;
@@ -3308,7 +3717,7 @@
           keyInserted = true;
           $("lockClosed").style.transform = "scale(2.4)";
           previousKeyPotAngle = null;
-          say("The padlock has expanded! Turn POT 2 until the key reaches 90°. Without Arduino, click the lock to turn it in 30° steps.", "popup", 60000);
+          say("The padlock has expanded! Find the key knob on the controller and turn it to turn the candy key into the lock.", "popup", 60000);
           setKeyAngle(potValues[1] === null ? keyAngle : normalizedPot(potValues[1]) * 360);
         };
       });
@@ -3381,12 +3790,12 @@
           gregPotOrigin = null;
           gregPotMovedOffEdge = false;
           if (missionPrepared) {
-            $("progress").textContent = "Greg escaped. Your inventory is ready; POT 1 rolls him along the table.";
+            $("progress").textContent = "Greg escaped. Your inventory is ready; find the Greg knob on the controller and turn it to roll him along the table.";
             say("You have successfully helped Greg escape from his container.", "popup", 3000, "./happy_greg.png");
             announceMissionReady();
           } else {
-            $("progress").textContent = "Greg escaped. Finish preparing your inventory to begin the mission.";
-            say("You have successfully helped Greg escape from his container. To begin the mission, finish preparing your inventory.", "popup", 5000, "./happy_greg.png");
+            $("progress").textContent = "Greg escaped. Finish preparing your inventory to continue to Level 2.";
+            say("You have successfully helped Greg escape from his container. Finish preparing your inventory to continue to Level 2.", "popup", 5000, "./happy_greg.png");
           }
           applyGregPot(potValues[0]);
         };
@@ -3406,7 +3815,7 @@
         showLockedGregPopup();
       });
 
-      $("restart").addEventListener("click", () => {
+      $("restartGame").addEventListener("click", () => {
         document.querySelectorAll(".candy-drop").forEach((drop) => {
           drop.getAnimations().forEach((animation) => animation.cancel());
           drop.remove();
@@ -3435,6 +3844,10 @@
         if (lockOpenAnimation) {
           lockOpenAnimation.cancel();
           lockOpenAnimation = null;
+        }
+        if (lockOpenHoldTimer !== null) {
+          clearTimeout(lockOpenHoldTimer);
+          lockOpenHoldTimer = null;
         }
         if (gregHappyAnimation) {
           gregHappyAnimation.cancel();
@@ -3490,6 +3903,7 @@
         Array.from($("inventorySlots").children).forEach((slot, index) => {
           const itemButton = slot.querySelector(".inventory-slot");
           itemButton.querySelectorAll(".inventory-item-image").forEach((image) => image.remove());
+          itemButton.querySelectorAll(".inventory-used-mark").forEach((mark) => mark.remove());
           delete slot.dataset.item;
           delete slot.dataset.count;
           delete slot.dataset.variants;
@@ -3531,27 +3945,46 @@
         rocketVelocityY = -0.18;
         levelTwoLanded = false;
         gregEscapeOrigin = null;
+        levelThreeActive = false;
+        levelThreeComplete = false;
+        smurfSpellLoaded = false;
+        smurfPlacedCount = 0;
+        clearPlacedSmurfs();
+        spellPower = 0;
+        previousSpellPot = null;
         $("rocketFire").classList.remove("is-burning");
         previousRocketFrame = null;
         colaBottleLoaded = false;
+        colaBottleInverted = false;
+        colaInversionProgress = 0;
+        colaInversionOrigin = null;
         colaRequiredNoticeShown = false;
         colaShakePower = 0;
         previousColaPot = null;
         $("scene").hidden = false;
-        $("scene").classList.remove("is-level-two");
+        $("scene").classList.remove("is-level-two", "is-level-three");
         $("levelTwoScene").hidden = true;
-        $("gameTitle").textContent = "Tutorial 🍬";
+        $("levelThreeScene").hidden = true;
+        $("gameTitle").textContent = "Level 1";
         $("levelTwoGreg").hidden = false;
         $("levelTwoGreg").style.left = "";
         $("levelTwoGreg").style.top = "";
         $("levelTwoGreg").style.transform = "";
         $("rocketRig").style.transform = "translateX(-50%)";
         $("levelTwoScene").classList.remove("is-launching");
-        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking", "is-ready", "is-popping");
+        $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking", "is-ready", "is-popping", "is-inverted");
+        $("colaBottleDisplay").querySelector(".cola-gummy-rig").style.transform = "none";
         $("colaBottleDisplay").querySelector("img").hidden = false;
-        $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
-        $("colaShakeInstruction").textContent = "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.";
+        $("colaBottleDisplay").querySelector("span[hidden]").textContent = "Cola power-up slot";
+        $("colaShakeInstruction").textContent = "The rocket is missing a bottle of cola fuel. Do you have a replacement in your bag?";
+        $("jarLid").classList.remove("is-popping");
+        $("jarLid").style.opacity = "";
+        $("smurfSpellSlot").classList.remove("is-charging", "is-ready");
+        $("spellSparkles").classList.remove("is-active");
+        $("smurfSpellText").textContent = "Place 3 Smurfs";
+        $("spellInstruction").textContent = "Open the bag and drag Smurfs individually onto the triangle positions of the star.";
         updateColaShakeMeter();
+        updateSpellMeter();
         $("nextLevelArrow").hidden = true;
         $("scoopedKey").hidden = true;
         $("keyItem").hidden = true;
@@ -3572,6 +4005,39 @@
         $("progress").textContent = "Greg is still locked in the Haribo Fried Eggs container.";
         updateSelection();
         say(welcomeMessage, "intro", 12000);
+      });
+
+      $("restartLevel").addEventListener("click", () => {
+        if (levelThreeActive) {
+          levelThreeComplete = false;
+          smurfSpellLoaded = false;
+          smurfPlacedCount = 0;
+          clearPlacedSmurfs();
+          spellPower = 0;
+          previousSpellPot = null;
+          $("jarLid").classList.remove("is-popping");
+          $("jarLid").style.opacity = "";
+          $("smurfSpellText").textContent = "Place 3 Smurfs";
+          $("spellInstruction").textContent = "Open the bag and drag your Smurfs into the casting ring.";
+          $("smurfSpellSlot").classList.remove("is-charging");
+          $("spellSparkles").classList.remove("is-active");
+          updateSpellMeter();
+          say("Level 3 restarted. Load the Smurfs to begin the spell.", "popup", 4000, "./happy_greg.png");
+          return;
+        }
+        if (levelTwoActive) {
+          if (rocketFlightFrame !== null) cancelAnimationFrame(rocketFlightFrame);
+          rocketFlightFrame = null;
+          if (levelTwoLaunchAnimation) {
+            levelTwoLaunchAnimation.cancel();
+            levelTwoLaunchAnimation = null;
+          }
+          levelTwoActive = false;
+          enterLevelTwo();
+          say("Level 2 restarted. Replace the rocket fuel first.", "popup", 4000, "./happy_greg.png");
+          return;
+        }
+        $("restartGame").click();
       });
 
       say(welcomeMessage, "intro", 12000);

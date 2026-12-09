@@ -1,10 +1,12 @@
 # escape
 interactive game for my communications lab
 
-## Arduino controls
+## Controller controls
 
-Use Chrome or Edge on HTTPS or localhost. Close Arduino Serial Monitor before connecting because the browser needs exclusive access to the board's serial port. Click **Connect Arduino**, select the board, and run the sketch at 115200 baud. The game expects each line to contain all six labeled readings, for example: `Pot 1 (A0): 0  |  Pot 2 (A1): 512  |  Pot 3 (A2): 1023  |  Pot 4 (A3): 24  |  Pot 5 (A4): 500  |  Pot 6 (A5): 998`.
+Use Chrome or Edge on HTTPS or localhost. Close Serial Monitor before connecting because the browser needs exclusive access to the controller's serial port. Click **Connect Controller**, select the controller board, and run the sketch at 115200 baud. The game expects each line to contain all six knob readings.
 
-The first scene is Level 1, an intro/tutorial. Prepare the inventory and free Greg, then use POT 1 to roll him off the right edge of the table and enter Level 2. In Level 1, drag the key from the inventory onto the padlock and use POT 2 to line it up at 90°. The bag closes automatically on the level transition, and the inventory can be reopened in Level 2.
+The first scene is Level 1, an intro. Prepare the inventory and free Greg, then find the Greg knob on the controller and turn it to roll Greg off the right edge of the table and enter Level 2. In Level 1, drag the key from the inventory onto the padlock and find the key knob on the controller to turn the candy key into the lock. The bag closes automatically on the level transition, and the inventory can be reopened in Level 2.
 
-Level 2 uses the rocket scene assets in the project root. Open the bag and drag the cola gummy from the inventory into the grey slot beneath the rocket. Turn POT 3 back and forth to shake the cola until the fizz meter reaches the red zone, then click **Launch the rocket!** and steer with POT 1 to guide Greg to the family egg jar. POTs 4–6 are reserved for later levels. Without an Arduino connection, click the lock to turn the key in 30° increments.
+Level 2 uses the rocket scene assets in the project root. Open the bag and drag the cola gummy into the slot beneath the rocket. Use the cola knob to shake the bottle back and forth until the fizz meter reaches red, then use the same knob to rotate the cola bottle upside down. When it is fizzy and upside down, click the cola gummy to pop the cap and launch; use the Greg knob to guide Greg to the family egg jar.
+
+Level 3 begins automatically after Greg reaches the egg jar. Open the bag and drag a Haribo Smurf into the blue casting ring. Find the Smurf knob on the controller and turn it back and forth to charge the spell meter. At 100%, click the ring to pop the jar lid.
