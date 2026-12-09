@@ -142,13 +142,13 @@
     .empty-cola-scatter {
       position: absolute;
       z-index: 1;
-      inset: 68% 12% 2%;
+      inset: 62% 7% 0;
       pointer-events: none;
     }
     .empty-cola-scatter img {
       position: absolute;
-      width: clamp(24px, 4.5vw, 54px);
-      height: 38%;
+      width: clamp(24px, 4vw, 48px);
+      height: 36%;
       object-fit: contain;
       filter: drop-shadow(0 3px 3px #28172f66);
     }
@@ -206,44 +206,43 @@
       border-style: solid;
       background: #fff9;
     }
-    .rocket-cola-slot:not(.is-loaded) img { opacity: .8; }
+    .rocket-cola-slot:not(.is-loaded) img {
+      opacity: .72;
+      filter: grayscale(1) drop-shadow(0 3px 3px #28172f66);
+    }
     .rocket-cola-slot img {
       width: 58%;
       height: 98%;
       object-fit: contain;
-      filter: hue-rotate(72deg) saturate(1.4) drop-shadow(0 3px 3px #28172f66);
       pointer-events: none;
+    }
+    .rocket-cola-slot.is-loaded img {
+      filter: drop-shadow(0 3px 3px #28172f66);
     }
     .rocket-egg-target {
       position: absolute;
       z-index: 2;
-      top: 12%;
-      right: 9%;
+      top: 8%;
+      left: 50%;
       display: grid;
-      width: clamp(72px, 10%, 130px);
-      min-height: 15%;
+      width: clamp(80px, 12%, 140px);
+      height: clamp(60px, 10%, 110px);
       place-items: center;
-      padding: 8px 5px 12px;
-      border: 3px solid #e8faffcc;
-      border-top-width: 5px;
-      border-radius: 12px 12px 20px 20px;
-      background: linear-gradient(90deg, #c9efff99, #fff9 45%, #a9ddf088);
-      box-shadow: inset 0 0 12px #fff9, 0 5px 8px #28172f55;
+      padding: 8px;
+      border: 3px dashed #e8faffcc;
+      border-radius: 12px;
+      background: radial-gradient(circle, #c9efff55 0%, #a9ddf055 100%);
+      box-shadow: inset 0 0 12px #fff5, 0 5px 8px #28172f55;
       color: #28172f;
       text-align: center;
       pointer-events: none;
+      transform: translateX(-50%);
     }
     .rocket-egg-target span {
-      font-size: clamp(1.3rem, 3vw, 2.5rem);
-      line-height: 1;
+      display: none;
     }
     .rocket-egg-target strong {
-      position: absolute;
-      top: calc(100% + 3px);
-      color: white;
-      font-size: clamp(.55rem, .9vw, .75rem);
-      text-shadow: 0 2px 3px #28172f;
-      white-space: nowrap;
+      display: none;
     }
     .rocket-rig.is-flying {
       left: 29%;
@@ -965,6 +964,10 @@
           <img src="./empty%20cola.png" alt="">
           <img src="./empty%20cola.png" alt="">
           <img src="./empty%20cola.png" alt="">
+          <img src="./empty%20cola.png" alt="">
+          <img src="./empty%20cola.png" alt="">
+          <img src="./empty%20cola.png" alt="">
+          <img src="./empty%20cola.png" alt="">
         </div>
         <div class="rocket-rig" id="rocketRig">
           <img class="rocket-art" src="./rocket.png" alt="Rocket standing upright on the table">
@@ -974,12 +977,12 @@
             <span>Cola power-up slot</span>
           </button>
         </div>
-        <div class="rocket-egg-target" id="rocketEggTarget" aria-label="Egg jar: Greg's family">
-          <span aria-hidden="true">🥚🥚🥚</span>
-          <strong>Family egg jar</strong>
+        <div class="rocket-egg-target" id="rocketEggTarget" aria-label="Launch target">
+          <span aria-hidden="true"></span>
+          <strong></strong>
         </div>
         <div class="cola-controls">
-          <p id="colaShakeInstruction">Open your bag and drag the cola power-up into the slot under the rocket.</p>
+          <p id="colaShakeInstruction">Open your bag and drag the cola gummy into the grey slot under the rocket.</p>
           <div class="cola-shake-meter" id="colaShakeMeter" role="progressbar" aria-label="Cola bottle fizz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="cola-shake-fill" id="colaShakeFill"></div>
           </div>
@@ -1227,7 +1230,7 @@
         $("levelTwoGreg").style.top = "21%";
         $("levelTwoGreg").style.transform = "translate(-50%, -50%)";
         $("levelTwoGreg").hidden = false;
-        $("colaShakeInstruction").textContent = "Open your bag and drag the cola power-up into the slot under the rocket.";
+        $("colaShakeInstruction").textContent = "Open your bag and drag the cola gummy into the grey slot under the rocket.";
         $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking");
         $("colaBottleDisplay").querySelector("img").hidden = false;
         $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
@@ -1278,12 +1281,16 @@
 
       function scatterEmptyColaBottles() {
         const bottleSpots = [
-          { left: 15, top: 82 },
-          { left: 23, top: 91 },
-          { left: 32, top: 84 },
-          { left: 42, top: 93 },
-          { left: 50, top: 80 },
-          { left: 57, top: 90 }
+          { left: 4, top: 45 },
+          { left: 11, top: 78 },
+          { left: 20, top: 56 },
+          { left: 28, top: 88 },
+          { left: 35, top: 40 },
+          { left: 43, top: 72 },
+          { left: 51, top: 53 },
+          { left: 59, top: 91 },
+          { left: 67, top: 62 },
+          { left: 76, top: 83 }
         ];
         for (let index = bottleSpots.length - 1; index > 0; index -= 1) {
           const swapIndex = Math.floor(Math.random() * (index + 1));
@@ -3002,8 +3009,9 @@
           suppressNextInventoryClick = true;
           if (levelTwoActive) {
             const bottle = $("colaBottleDisplay").getBoundingClientRect();
-            const droppedOnBottle = event.clientX >= bottle.left && event.clientX <= bottle.right &&
-              event.clientY >= bottle.top && event.clientY <= bottle.bottom;
+            const hitboxMargin = 20; // Increase hitbox by 20px on each side
+            const droppedOnBottle = event.clientX >= (bottle.left - hitboxMargin) && event.clientX <= (bottle.right + hitboxMargin) &&
+              event.clientY >= (bottle.top - hitboxMargin) && event.clientY <= (bottle.bottom + hitboxMargin);
             if (draggedItem === "Haribo Cola Bottles" && droppedOnBottle && !colaBottleLoaded) {
               removeInventoryItem(draggedItem);
               colaBottleLoaded = true;
@@ -3011,14 +3019,14 @@
               $("colaBottleDisplay").classList.add("is-loaded");
               $("colaBottleDisplay").querySelector("img").hidden = false;
               $("colaBottleDisplay").querySelector("span").textContent = "Power-up loaded";
-              $("colaShakeInstruction").textContent = "Spin POT 3 back and forth until the meter reaches the red zone.";
+              $("colaShakeInstruction").textContent = "Shake the cola gummy with POT 3 until the meter reaches the red zone.";
               $("progress").textContent = "Cola loaded beneath the rocket. Spin POT 3 until the meter is red.";
               updateColaShakeMeter();
               if (inventoryOpen) setInventoryOpen(false);
               say("Cola power-up loaded beneath the rocket! Spin POT 3 until the meter reaches the red zone.");
             } else {
               say(draggedItem === "Haribo Cola Bottles"
-                ? "Drag the cola power-up into the slot directly under the rocket."
+                ? "Open your bag and drag the cola gummy into the grey slot directly under the rocket."
                 : "Only the cola power-up can be loaded under the rocket.");
             }
           } else if (draggedItem === "Haribo Key") {
@@ -3134,7 +3142,7 @@
               transform: "translate(-50%, -50%) scale(1)",
               offset: 1
             }
-          ], { duration: 900, easing: "ease-in-out", fill: "forwards" });
+          ], { duration: 900, easing: "ease-in-out" });
           gregHappyAnimation = gregAnimation;
           gregAnimation.onfinish = () => {
             if (gregHappyAnimation !== gregAnimation) return;
@@ -3451,7 +3459,7 @@
         $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking");
         $("colaBottleDisplay").querySelector("img").hidden = false;
         $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
-        $("colaShakeInstruction").textContent = "Open your bag and drag the cola power-up into the slot under the rocket.";
+        $("colaShakeInstruction").textContent = "Open your bag and drag the cola gummy into the grey slot under the rocket.";
         updateColaShakeMeter();
         $("nextLevelArrow").hidden = true;
         $("scoopedKey").hidden = true;
