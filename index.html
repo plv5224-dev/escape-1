@@ -1419,19 +1419,25 @@
           colaRequiredNoticeShown = false;
           gregPotMovedOffEdge = true;
         }
+        // Pots starting high (e.g. 1023) roll Greg right by turning down; low starts roll right by turning up.
+        const direction = gregPotOrigin >= 0.5 ? -1 : 1;
+        const atEnd = direction === 1 ? normalized >= 0.99 : normalized <= 0.01;
         const startX = bounds.width * 0.18;
         const leftEdge = bounds.width * 0.1;
         const rightEdge = bounds.width * 1.06;
-        const x = normalized >= gregPotOrigin
-          ? startX + ((normalized - gregPotOrigin) / Math.max(0.001, 1 - gregPotOrigin)) * (rightEdge - startX)
-          : startX - ((gregPotOrigin - normalized) / Math.max(0.001, gregPotOrigin)) * (startX - leftEdge);
+        const travel = (normalized - gregPotOrigin) * direction;
+        const roomRight = Math.max(0.05, direction === 1 ? 1 - gregPotOrigin : gregPotOrigin);
+        const roomLeft = Math.max(0.05, direction === 1 ? gregPotOrigin : 1 - gregPotOrigin);
+        const x = travel >= 0
+          ? startX + (travel / roomRight) * (rightEdge - startX)
+          : startX + (travel / roomLeft) * (startX - leftEdge);
         if (previousGregPot !== null) gregRoll += (normalized - previousGregPot) * 360;
         previousGregPot = normalized;
         const greg = $("happyGreg");
         greg.style.left = `${x}px`;
         greg.style.top = `${tableY}px`;
         greg.style.transform = `translate(-50%, -50%) rotate(${gregRoll}deg) scale(1.3)`;
-        if (normalized >= 0.99) {
+        if (atEnd) {
           if (!missionPrepared || !inventory.includes("Haribo Cola Bottles")) {
             if (!colaRequiredNoticeShown) {
               say("Finish preparing your inventory before Greg leaves the table.", "popup");
