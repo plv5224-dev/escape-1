@@ -185,10 +185,11 @@
       position: absolute;
       z-index: 4;
       left: 50%;
-      bottom: 5%;
+      bottom: -8%;
+      transform: translateX(-50%);
       display: grid;
-      width: 72%;
-      height: 42%;
+      width: 80%;
+      height: 46%;
       place-items: center;
       padding: 2px;
       border: none;
@@ -224,10 +225,10 @@
       position: absolute;
       z-index: 2;
       top: 8%;
-      left: 50%;
+      left: 64%;
       display: grid;
-      width: clamp(80px, 12%, 140px);
-      height: clamp(60px, 10%, 110px);
+      width: clamp(100px, 16%, 180px);
+      height: clamp(72px, 13%, 130px);
       place-items: center;
       padding: 8px;
       border: 3px dashed #e8faffcc;
@@ -261,12 +262,12 @@
     }
     .cola-cap {
       position: absolute;
-      top: 0;
+      bottom: 2%;
       left: 50%;
-      width: 30%;
-      aspect-ratio: 1;
+      width: 22%;
+      height: 9%;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ff8a80 0%, #c62828 60%, #7f0000 100%);
+      background: radial-gradient(ellipse at 35% 30%, #ff8a80 0%, #c62828 60%, #7f0000 100%);
       box-shadow: 0 2px 3px #28172f88;
       opacity: 0;
       pointer-events: none;
@@ -280,8 +281,7 @@
     }
     @keyframes cola-cap-pop {
       0% { transform: translateX(-50%) rotate(0deg); }
-      40% { transform: translate(-50%, -160%) rotate(200deg); }
-      100% { transform: translate(-150%, -420%) rotate(540deg); opacity: 0; }
+      100% { transform: translate(-50%, -450%) rotate(540deg); opacity: 0; }
     }
     .rocket-cola-slot.is-shaking img { animation: cola-bottle-shake .12s ease-in-out infinite alternate; }
     @keyframes cola-bottle-shake {
@@ -1330,7 +1330,7 @@
         rocketX = 0.29;
         rocketY = 0.66;
         rocketVelocityX = 0.2;
-        rocketVelocityY = -0.18;
+        rocketVelocityY = -0.3;
         previousRocketFrame = null;
         rocketFlightTime = 0;
         const animation = rocketRig.animate([
@@ -1389,10 +1389,10 @@
           `translate(-50%, -50%) rotate(${rocketVelocityX * 12}deg)`;
         const target = $("rocketEggTarget").getBoundingClientRect();
         const rocketBounds = rocket.getBoundingClientRect();
-        const rocketCenterX = rocketBounds.left + rocketBounds.width / 2;
-        const rocketCenterY = rocketBounds.top + rocketBounds.height / 2;
-        if (rocketCenterX >= target.left && rocketCenterX <= target.right &&
-            rocketCenterY >= target.top && rocketCenterY <= target.bottom) {
+        const rocketTipX = rocketBounds.left + rocketBounds.width / 2;
+        const rocketTipY = rocketBounds.top + rocketBounds.height * 0.05;
+        if (rocketTipX >= target.left && rocketTipX <= target.right &&
+            rocketTipY >= target.top && rocketTipY <= target.bottom) {
           levelTwoComplete = true;
           rocketFlightFrame = null;
           $("colaShakeInstruction").textContent = "You guided Greg to his family's egg jar! Level 2 complete!";
