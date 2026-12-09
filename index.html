@@ -187,13 +187,13 @@
       left: 50%;
       bottom: 5%;
       display: grid;
-      width: 27%;
-      height: 20%;
+      width: 38%;
+      height: 28%;
       place-items: center;
       padding: 2px;
-      border: 2px dashed #fff;
+      border: none;
       border-radius: 12px;
-      background: #fff3;
+      background: none;
       color: white;
       font-size: clamp(.55rem, 1vw, .8rem);
       font-weight: 900;
@@ -215,6 +215,7 @@
       height: 98%;
       object-fit: contain;
       pointer-events: none;
+      transform: rotate(180deg);
     }
     .rocket-cola-slot.is-loaded img {
       filter: drop-shadow(0 3px 3px #28172f66);
@@ -260,8 +261,8 @@
     }
     .rocket-cola-slot.is-shaking img { animation: cola-bottle-shake .12s ease-in-out infinite alternate; }
     @keyframes cola-bottle-shake {
-      from { transform: rotate(-9deg); }
-      to { transform: rotate(9deg); }
+      from { transform: rotate(171deg); }
+      to { transform: rotate(189deg); }
     }
     .cola-controls {
       position: absolute;
@@ -982,7 +983,7 @@
           <strong></strong>
         </div>
         <div class="cola-controls">
-          <p id="colaShakeInstruction">Open your bag and drag the cola gummy into the grey slot under the rocket.</p>
+          <p id="colaShakeInstruction">Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.</p>
           <div class="cola-shake-meter" id="colaShakeMeter" role="progressbar" aria-label="Cola bottle fizz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="cola-shake-fill" id="colaShakeFill"></div>
           </div>
@@ -1071,6 +1072,7 @@
       let previousGregPot = null;
       let gregPotStarted = false;
       let gregPotOrigin = null;
+      let gregPotMovedOffEdge = false;
       let nextLevelReached = false;
       let levelTwoActive = false;
       let levelTwoLaunched = false;
@@ -1230,7 +1232,7 @@
         $("levelTwoGreg").style.top = "21%";
         $("levelTwoGreg").style.transform = "translate(-50%, -50%)";
         $("levelTwoGreg").hidden = false;
-        $("colaShakeInstruction").textContent = "Open your bag and drag the cola gummy into the grey slot under the rocket.";
+        $("colaShakeInstruction").textContent = "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.";
         $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking");
         $("colaBottleDisplay").querySelector("img").hidden = false;
         $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
@@ -1275,7 +1277,7 @@
         updateColaShakeMeter();
         if (Math.round((colaShakePower / colaShakeThreshold) * 100) >= colaLaunchReadyAt) {
           $("progress").textContent = "The cola is in the red zone. Launch the rocket!";
-          $("colaShakeInstruction").textContent = "The cola power-up is ready! Click Launch the rocket!";
+          $("colaShakeInstruction").textContent = "The engine is charged.";
         }
       }
 
@@ -1310,7 +1312,7 @@
             Math.round((colaShakePower / colaShakeThreshold) * 100) < colaLaunchReadyAt) return;
         levelTwoLaunched = true;
         updateColaShakeMeter();
-        $("colaShakeInstruction").textContent = "Whoosh! Steer the rocket with POT 1 toward the egg jar!";
+        $("colaShakeInstruction").textContent = "Whoosh! Steer with POT 1.";
         const rocketRig = $("rocketRig");
         rocketRig.classList.add("is-flying");
         rocketRig.style.left = "29%";
@@ -1413,7 +1415,10 @@
           previousGregPot = normalized;
           return;
         }
-        if (normalized < 0.99) colaRequiredNoticeShown = false;
+        if (normalized < 0.99) {
+          colaRequiredNoticeShown = false;
+          gregPotMovedOffEdge = true;
+        }
         const startX = bounds.width * 0.18;
         const leftEdge = bounds.width * 0.1;
         const rightEdge = bounds.width * 1.06;
@@ -1435,6 +1440,7 @@
             greg.style.left = `${bounds.width * 0.94}px`;
             return;
           }
+          if (!gregPotMovedOffEdge) return;
           $("nextLevelArrow").hidden = true;
           enterLevelTwo();
         }
@@ -1817,6 +1823,7 @@
       function isInventoryPrepared() {
         const slots = Array.from($("inventorySlots").children);
         return inventoryItemOrder.every((item, index) => {
+          if (item === "Haribo Key" && unlocked) return true;
           const count = inventory.filter((inventoryItem) => inventoryItem === item).length;
           const variants = JSON.parse(slots[index].dataset.variants || "[]");
           return count === requiredInventoryCount(item) &&
@@ -1856,7 +1863,7 @@
         missionReadyTimer = window.setTimeout(() => {
           missionReadyTimer = null;
           say("Greg is ready to embark on his mission to reunite with his family. Roll him off the end of the table to begin Level 1.", "popup", 6000, "./happy_greg.png");
-        }, 5200);
+        }, 3000);
       }
 
       function updateInventoryEntry(slot) {
@@ -3019,14 +3026,14 @@
               $("colaBottleDisplay").classList.add("is-loaded");
               $("colaBottleDisplay").querySelector("img").hidden = false;
               $("colaBottleDisplay").querySelector("span").textContent = "Power-up loaded";
-              $("colaShakeInstruction").textContent = "Shake the cola gummy with POT 3 until the meter reaches the red zone.";
-              $("progress").textContent = "Cola loaded beneath the rocket. Spin POT 3 until the meter is red.";
+              $("colaShakeInstruction").textContent = "Turn POT 3 to build up the fizz.";
+              $("progress").textContent = "Engine refilled. Turn POT 3 until the meter is red.";
               updateColaShakeMeter();
               if (inventoryOpen) setInventoryOpen(false);
-              say("Cola power-up loaded beneath the rocket! Spin POT 3 until the meter reaches the red zone.");
+              say("Engine refilled. Turn POT 3 to build up the fizz.");
             } else {
               say(draggedItem === "Haribo Cola Bottles"
-                ? "Open your bag and drag the cola gummy into the grey slot directly under the rocket."
+                ? "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine."
                 : "Only the cola power-up can be loaded under the rocket.");
             }
           } else if (draggedItem === "Haribo Key") {
@@ -3292,6 +3299,7 @@
           previousGregPot = null;
           gregPotStarted = false;
           gregPotOrigin = null;
+          gregPotMovedOffEdge = false;
           if (missionPrepared) {
             $("progress").textContent = "Greg escaped. Your inventory is ready; POT 1 rolls him along the table.";
             say("You have successfully helped Greg escape from his container.", "popup", 3000, "./happy_greg.png");
@@ -3423,6 +3431,7 @@
         previousGregPot = null;
         gregPotStarted = false;
         gregPotOrigin = null;
+        gregPotMovedOffEdge = false;
         unlocked = false;
         complete = false;
         missionPrepared = false;
@@ -3459,7 +3468,7 @@
         $("colaBottleDisplay").classList.remove("is-loaded", "is-shaking");
         $("colaBottleDisplay").querySelector("img").hidden = false;
         $("colaBottleDisplay").querySelector("span").textContent = "Cola power-up slot";
-        $("colaShakeInstruction").textContent = "Open your bag and drag the cola gummy into the grey slot under the rocket.";
+        $("colaShakeInstruction").textContent = "Open your bag to view your inventory and drag the correct candy to refill the rocket's engine.";
         updateColaShakeMeter();
         $("nextLevelArrow").hidden = true;
         $("scoopedKey").hidden = true;
