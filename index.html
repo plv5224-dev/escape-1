@@ -2235,6 +2235,7 @@
               if (values) {
                 applyPotValues(values);
               } else if (line) {
+                console.log("DEBUG: Received line from Arduino:", line);
                 setArduinoStatus("Controller connected; waiting for six knob readings.");
               }
               newline = serialBuffer.indexOf("\n");
